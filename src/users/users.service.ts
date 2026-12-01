@@ -25,4 +25,11 @@ export class UsersService {
     const passwordHash = await this.hashService.hash(password);
     return this.usersRepository.create({ email, passwordHash, displayName });
   }
+
+  /** Includes `passwordHash`, kept apart from the public user. */
+  findCredentialsByEmail(
+    email: string,
+  ): Promise<{ user: PublicUser; passwordHash: string } | null> {
+    return this.usersRepository.findCredentialsByEmail(email);
+  }
 }

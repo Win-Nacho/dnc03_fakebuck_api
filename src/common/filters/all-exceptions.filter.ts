@@ -17,6 +17,7 @@ import type { ErrorBody, ErrorResponse } from '../types/error-response.js';
  */
 const DOMAIN_ERROR_STATUS: Record<string, HttpStatus> = {
   EMAIL_ALREADY_REGISTERED: HttpStatus.CONFLICT,
+  INVALID_CREDENTIALS: HttpStatus.UNAUTHORIZED,
 };
 
 @Catch()

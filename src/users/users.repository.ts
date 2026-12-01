@@ -56,4 +56,20 @@ export class UsersRepository {
   findByEmail(email: string): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { email } });
   }
+
+  /**
+   * The public user plus its `passwordHash`, kept apart so the hash can be
+   * checked and then dropped without touching the public fields.
+   */
+  async findCredentialsByEmail(
+    email: string,
+  ): Promise<{ user: PublicUser; passwordHash: string } | null> {
+    const row = await this.prisma.user.findUnique({
+      where: { email },
+      select: { ...publicUserSelect, passwordHash: true },
+    });
+    if (!row) return null;
+    const { passwordHash, ...user } = row;
+    return { user, passwordHash };
+  }
 }
