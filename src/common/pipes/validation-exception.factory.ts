@@ -2,8 +2,8 @@ import {
   HttpStatus,
   type StandardSchemaValidationPipeOptions,
 } from '@nestjs/common';
-import { AppException } from './app.exception.js';
-import type { ErrorDetail } from './error-response.js';
+import { AppException } from '../exceptions/app.exception.js';
+import type { ErrorDetail } from '../types/error-response.js';
 
 type StandardIssue = Parameters<
   NonNullable<StandardSchemaValidationPipeOptions['exceptionFactory']>

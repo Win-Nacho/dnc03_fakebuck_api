@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus } from '@nestjs/common';
-import type { ErrorBody, ErrorDetail } from './error-response.js';
+import type { ErrorBody, ErrorDetail } from '../types/error-response.js';
 
 /**
  * An error with a stable machine-readable `code`, rendered by

@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { hash } from '@node-rs/argon2';
-import { AppException } from '../common/errors/app.exception.js';
+import { AppException } from '../common/exceptions/app.exception.js';
 import { Prisma } from '../persistence/generated/prisma/client.js';
 import { PrismaService } from '../persistence/prisma.service.js';
 import type { RegisterInput } from './auth.schemas.js';
