@@ -52,6 +52,13 @@ export class UsersRepository {
     }
   }
 
+  findById(id: string): Promise<PublicUser | null> {
+    return this.prisma.user.findUnique({
+      where: { id },
+      select: publicUserSelect,
+    });
+  }
+
   /** Includes `passwordHash`, for checking credentials. */
   findByEmail(email: string): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { email } });

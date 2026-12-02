@@ -26,6 +26,11 @@ export class UsersService {
     return this.usersRepository.create({ email, passwordHash, displayName });
   }
 
+  /** `id` must be a UUID: the column is `uuid`, so anything else throws. */
+  findById(id: string): Promise<PublicUser | null> {
+    return this.usersRepository.findById(id);
+  }
+
   /** Includes `passwordHash`, kept apart from the public user. */
   findCredentialsByEmail(
     email: string,
