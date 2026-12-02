@@ -1,23 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { AppConfigService } from '../config/app-config.service.js';
 import { HashService } from '../hash/hash.service.js';
+import { TokenService, type AccessToken } from '../token/token.service.js';
 import { UsersService } from '../users/users.service.js';
 import type { PublicUser } from '../users/users.repository.js';
 import type { LoginDto } from './dto/login.dto.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import { InvalidCredentialsError } from './errors/invalid-credentials.error.js';
 
-/** Claims inside the access token. `sub` is the user id. */
-export interface AccessTokenPayload {
-  sub: string;
-}
-
-export interface LoginResult {
-  accessToken: string;
-  tokenType: 'Bearer';
-  /** Seconds until `accessToken` expires. */
-  expiresIn: number;
+export interface LoginResult extends AccessToken {
   user: PublicUser;
 }
 
@@ -28,8 +18,7 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly hashService: HashService,
-    private readonly jwtService: JwtService,
-    private readonly config: AppConfigService,
+    private readonly tokenService: TokenService,
   ) {}
 
   /** @throws {EmailAlreadyExistsError} → 409 via `AllExceptionsFilter`. */
@@ -40,13 +29,8 @@ export class AuthService {
   /** @throws {InvalidCredentialsError} → 401 via `AllExceptionsFilter`. */
   async login({ email, password }: LoginDto): Promise<LoginResult> {
     const user = await this.verifyCredentials(email, password);
-    const payload: AccessTokenPayload = { sub: user.id };
-    return {
-      accessToken: await this.jwtService.signAsync(payload),
-      tokenType: 'Bearer',
-      expiresIn: this.config.jwt.expiresIn,
-      user,
-    };
+    const token = await this.tokenService.signAccessToken(user.id);
+    return { ...token, user };
   }
 
   /**
